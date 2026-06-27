@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: search-service
+  cloud:
+    config:
+      enabled: false
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      # Flyway owns the schema; Hibernate only validates that the entities
+      # match the migrated tables.
+      ddl-auto: create-drop
+  kafka:
+    listener:
+      auto-startup: false
+
+config:
+  events:
+    topic: test-config-events
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
